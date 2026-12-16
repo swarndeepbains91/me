@@ -4,592 +4,925 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>New Year Party 2027</title>
+<meta name="theme-color" content="#101a29">
+<title>The Road to 2027</title>
 
 <style>
+:root {
+    --gold: #f5ce89;
+    --cream: #fff4df;
+    --night: #101a29;
+}
+
 * {
     box-sizing: border-box;
 }
 
 body {
     margin: 0;
+    color: var(--cream);
+    background: var(--night);
     font-family: Georgia, serif;
-    background: radial-gradient(ellipse at top, #50342a, #17121e 75%);
-    color: #fff1dc;
-    text-align: center;
-    min-height: 100vh;
     overflow-x: hidden;
 }
 
-.container {
-    max-width: 650px;
-    margin: auto;
-    padding: 30px 20px;
+button, input, textarea, select {
+    font: inherit;
+}
+
+button, .button {
+    border: 0;
+    border-radius: 50px;
+    padding: 15px 25px;
+    background: linear-gradient(135deg,#ffe7b1,#c89448);
+    color: #39271a;
+    font-weight: bold;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-block;
+    margin: 7px;
+    transition: transform .2s;
+}
+
+button:active {
+    transform: scale(.95);
+}
+
+.secondary {
+    background: transparent;
+    color: var(--gold);
+    border: 1px solid #e7c48b66;
+}
+
+input, textarea, select {
+    width: 100%;
+    padding: 16px;
+    margin: 10px 0;
+    color: white;
+    background: #ffffff12;
+    border: 1px solid #ffffff35;
+    border-radius: 15px;
+    outline: none;
+}
+
+input::placeholder, textarea::placeholder {
+    color: #c9c1b8;
+}
+
+select option {
+    background: #182331;
 }
 
 h1 {
-    font-size: clamp(36px, 8vw, 60px);
-    color: #ffdb91;
-    margin-bottom: 10px;
+    font-size: clamp(40px, 10vw, 76px);
+    font-weight: normal;
+    color: var(--gold);
+    margin: 15px 0;
+    line-height: 1.1;
 }
 
 h2 {
-    color: #ffdb91;
+    color: var(--gold);
+    font-weight: normal;
+    font-size: 30px;
 }
 
 p {
     line-height: 1.7;
 }
 
-.subtitle {
-    color: #e9c8a4;
-    font-style: italic;
+.eyebrow {
+    font: 11px Arial, sans-serif;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--gold);
 }
 
-button, .btn {
-    display: inline-block;
-    background: linear-gradient(135deg, #ffdf9a, #c68b42);
-    color: #392315;
-    border: none;
-    padding: 13px 22px;
-    border-radius: 30px;
-    font-size: 15px;
-    font-weight: bold;
-    margin: 6px;
-    cursor: pointer;
-    text-decoration: none;
-    transition: transform .2s;
+.scene {
+    display: none;
+    min-height: 100svh;
+    padding: 80px 22px 45px;
+    position: relative;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    flex-direction: column;
+    background:
+        radial-gradient(ellipse at 50% 80%,
+        #69493655, transparent 65%),
+        linear-gradient(#101a29,#252c40);
 }
 
-button:hover, .btn:hover {
-    transform: scale(1.05);
-}
-
-.hidden {
-    display: none !important;
-}
-
-.card {
-    background: rgba(255,255,255,.06);
-    border: 1px solid rgba(255,215,150,.25);
-    border-radius: 22px;
-    padding: 24px;
-    margin: 24px 0;
-    backdrop-filter: blur(8px);
-}
-
-.lights {
+.scene.active {
     display: flex;
-    justify-content: space-around;
-    padding: 12px;
+    animation: appear 1s ease;
 }
 
-.bulb {
-    width: 12px;
-    height: 18px;
+.content {
+    width: 100%;
+    max-width: 500px;
+    position: relative;
+    z-index: 2;
+}
+
+@keyframes appear {
+    from { opacity: 0; transform: scale(1.03); }
+    to { opacity: 1; transform: scale(1); }
+}
+
+/* Progress indicator */
+
+.progress {
+    position: fixed;
+    top: 25px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 65%;
+    max-width: 320px;
+    display: flex;
+    gap: 7px;
+    z-index: 50;
+}
+
+.progress span {
+    height: 4px;
+    flex: 1;
+    border-radius: 10px;
+    background: #ffffff25;
+}
+
+.progress span.done {
+    background: var(--gold);
+    box-shadow: 0 0 10px var(--gold);
+}
+
+.sound {
+    position: fixed;
+    right: 12px;
+    top: 8px;
+    z-index: 60;
+    padding: 10px;
+    background: #ffffff15;
+    color: white;
+}
+
+/* Winter sky */
+
+#sky {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 5;
+    overflow: hidden;
+}
+
+.star {
+    position: absolute;
+    background: white;
     border-radius: 50%;
-    background: #ffdc88;
-    box-shadow: 0 0 18px 5px #ffaa44;
-    animation: glow 2s infinite alternate;
+    animation: twinkle 3s infinite alternate;
 }
 
-.bulb:nth-child(even) {
-    animation-delay: 1s;
+@keyframes twinkle {
+    from { opacity: .15; }
+    to { opacity: .9; }
 }
 
-@keyframes glow {
-    from { opacity: .4; }
-    to { opacity: 1; }
+.snow {
+    position: absolute;
+    top: -20px;
+    animation: snow linear infinite;
+    color: white;
 }
 
-/* Interactive entrance */
+@keyframes snow {
+    to {
+        transform: translateY(110vh)
+                   translateX(40px);
+    }
+}
+
+/* Magical house */
 
 .house {
-    width: 280px;
-    margin: 45px auto 25px;
     position: relative;
+    width: 260px;
+    margin: 25px auto;
+    filter: drop-shadow(0 0 25px #ffc87933);
 }
 
 .roof {
     width: 0;
     height: 0;
-    border-left: 150px solid transparent;
-    border-right: 150px solid transparent;
-    border-bottom: 100px solid #815044;
-    margin-left: -10px;
+    border-left: 145px solid transparent;
+    border-right: 145px solid transparent;
+    border-bottom: 105px solid #80534a;
+    margin-left: -15px;
+    position: relative;
+}
+
+.roof:after {
+    content: "";
+    position: absolute;
+    width: 200px;
+    height: 7px;
+    background: #f5f0e7;
+    transform: rotate(-36deg);
+    left: -160px;
+    top: 48px;
+    border-radius: 20px;
 }
 
 .wall {
-    height: 230px;
-    background: #ba916b;
-    border-radius: 4px;
+    height: 190px;
+    background: linear-gradient(90deg,#987554,#c5a17b);
+    border-radius: 5px;
     position: relative;
     display: flex;
-    justify-content: center;
     align-items: flex-end;
-    perspective: 700px;
-}
-
-.door {
-    width: 105px;
-    height: 185px;
-    background: linear-gradient(90deg, #583325, #98603b);
-    border: 6px solid #e0bb80;
-    border-radius: 50px 50px 0 0;
-    cursor: pointer;
-    position: relative;
-    transform-origin: left;
-    transition: transform 1s;
-}
-
-.door.open {
-    transform: rotateY(-105deg);
-}
-
-.knob {
-    position: absolute;
-    right: 12px;
-    top: 95px;
-    background: #ffd477;
-    width: 12px;
-    height: 12px;
-    border-radius: 50%;
-}
-
-.wreath {
-    font-size: 45px;
-    margin-top: 24px;
+    justify-content: center;
+    perspective: 600px;
 }
 
 .window {
     position: absolute;
-    top: 65px;
-    width: 48px;
-    height: 65px;
-    border: 5px solid #70482e;
-    background: #ffe6a1;
-    box-shadow: 0 0 20px #ffcb70;
+    width: 46px;
+    height: 58px;
+    top: 40px;
+    border: 5px solid #71472f;
+    background: #ffe4a1;
+    box-shadow: 0 0 25px #ffbf5c;
 }
 
-.window.left { left: 15px; }
-.window.right { right: 15px; }
+.window:after {
+    content: "";
+    position: absolute;
+    left: 16px;
+    top: 0;
+    height: 100%;
+    width: 4px;
+    background: #71472f;
+}
 
-/* Animated characters */
+.left { left: 15px; }
+.right { right: 15px; }
 
-.couple {
+.door {
+    width: 100px;
+    height: 160px;
+    margin: 0;
+    padding: 0;
+    border: 5px solid #d8b584;
+    border-radius: 50px 50px 0 0;
+    background: linear-gradient(90deg,#56372a,#976344);
+    transform-origin: left;
+    transition: transform 1s;
+    position: relative;
+    color: white;
+    font-size: 35px;
+}
+
+.door:after {
+    content: "";
+    position: absolute;
+    right: 10px;
+    top: 85px;
+    width: 10px;
+    height: 10px;
+    background: gold;
+    border-radius: 50%;
+}
+
+.door.open {
+    transform: rotateY(-110deg);
+}
+
+.ground {
+    height: 15px;
+    background: #eae9e3;
+    border-radius: 50%;
+    width: 320px;
+    margin-left: -30px;
+}
+
+.footprints {
+    min-height: 60px;
+    font-size: 25px;
+    letter-spacing: 8px;
+}
+
+/* Animated hosts */
+
+.hosts {
     width: 100%;
-    max-width: 420px;
-    border-radius: 22px;
-    border: 2px solid #d9ae69;
-    box-shadow: 0 0 30px #d9ae6933;
+    max-width: 360px;
+    border-radius: 25px;
+    border: 2px solid #f5ce8966;
+    box-shadow: 0 0 50px #f5ce8922;
 }
 
-.bhangra {
-    animation: bhangra .5s infinite alternate;
+.dance-floor {
+    padding: 20px;
+    background: radial-gradient(
+        ellipse,#f5ce8933,transparent 70%);
 }
 
-.bollywood {
-    animation: bollywood 1s infinite alternate;
+.dancing {
+    animation: dance .4s infinite alternate;
 }
 
-.funny {
-    animation: funny .35s infinite alternate;
+@keyframes dance {
+    from {
+        transform: rotate(-5deg) translateY(0);
+    }
+    to {
+        transform: rotate(5deg) translateY(-14px);
+    }
 }
 
-@keyframes bhangra {
-    from { transform: translateY(0) rotate(-3deg); }
-    to { transform: translateY(-14px) rotate(3deg); }
+.beats {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin: 20px 0;
 }
 
-@keyframes bollywood {
-    from { transform: translateX(-10px) rotate(-5deg); }
-    to { transform: translateX(10px) rotate(5deg); }
+.beat {
+    width: 20px;
+    height: 20px;
+    border: 1px solid var(--gold);
+    border-radius: 50%;
 }
 
-@keyframes funny {
-    from { transform: scale(.96) rotate(-5deg); }
-    to { transform: scale(1.03) rotate(5deg); }
+.beat.hit {
+    background: var(--gold);
+    box-shadow: 0 0 15px var(--gold);
+}
+
+.dance-button {
+    width: 90px;
+    height: 90px;
+    border-radius: 50%;
+    font-size: 32px;
+    padding: 0;
+    box-shadow: 0 0 25px #e7b76d44;
+}
+
+.dance-button.target {
+    box-shadow: 0 0 30px #ffdd88;
+    outline: 4px solid white;
+}
+
+/* Floating wish lantern */
+
+.lantern {
+    width: 95px;
+    height: 120px;
+    background: linear-gradient(
+        90deg,#c67d36,#ffe1a0,#c67d36);
+    border-radius: 35% 35% 25% 25%;
+    margin: 25px auto;
+    position: relative;
+    box-shadow: 0 0 65px #ffb94c88;
+    animation: float 3s ease-in-out infinite;
+}
+
+.lantern:after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 15px;
+    right: 15px;
+    height: 15px;
+    background: #b57435;
+    border-radius: 50%;
+}
+
+@keyframes float {
+    50% { transform: translateY(-15px); }
+}
+
+.lantern.released {
+    animation: release 2.5s forwards;
+}
+
+@keyframes release {
+    to {
+        transform: translateY(-90vh) scale(.25);
+        opacity: 0;
+    }
+}
+
+/* Golden invitation ticket */
+
+.ticket {
+    background: linear-gradient(
+        145deg,#fff0c8,#e2bd7d,#f8e4b4);
+    color: #51371e;
+    padding: 30px 20px;
+    border-radius: 18px;
+    box-shadow: 0 0 50px #f5ce8933;
+    position: relative;
+    margin: 25px 0;
+}
+
+.ticket h1, .ticket h2 {
+    color: #69451f;
+}
+
+.ticket h1 {
+    font-size: 58px;
+}
+
+.ticket hr {
+    border: 0;
+    border-top: 2px dashed #9d743b66;
+    margin: 22px 0;
+}
+
+.ticket-label {
+    font: 10px Arial,sans-serif;
+    letter-spacing: 4px;
+}
+
+.ticket-name {
+    font-size: 26px;
+    overflow-wrap: anywhere;
+}
+
+.barcode {
+    height: 38px;
+    margin: 15px auto;
+    width: 75%;
+    background: repeating-linear-gradient(
+        90deg,
+        #634725 0px,
+        #634725 2px,
+        transparent 2px,
+        transparent 5px,
+        #634725 5px,
+        #634725 9px,
+        transparent 9px,
+        transparent 13px
+    );
 }
 
 /* Countdown */
 
 .countdown {
     display: grid;
-    grid-template-columns: repeat(4, 1fr);
+    grid-template-columns: repeat(4,1fr);
     gap: 8px;
+    margin: 20px 0;
 }
 
-.timebox {
-    background: #ffffff0d;
-    border: 1px solid #d9ae6944;
-    padding: 14px 4px;
+.countdown div {
+    border: 1px solid #f5ce8944;
+    background: #ffffff08;
+    padding: 12px 4px;
     border-radius: 12px;
 }
 
-.timebox strong {
+.countdown strong {
     display: block;
-    font-size: 28px;
-    color: #ffdb91;
+    font-size: 27px;
+    color: var(--gold);
 }
 
-.timebox small {
-    font-size: 12px;
+.countdown small {
+    font-size: 11px;
 }
 
-/* Guest inputs */
+.panel {
+    background: #ffffff09;
+    border: 1px solid #f5ce8933;
+    border-radius: 22px;
+    padding: 22px;
+    margin: 20px 0;
+}
 
-input, select, textarea {
-    display: block;
+/* Fireworks */
+
+#fireworks {
+    position: fixed;
+    inset: 0;
     width: 100%;
-    padding: 14px;
-    margin: 12px 0;
-    border: 1px solid #bda17a;
-    border-radius: 10px;
-    background: #ffffff12;
-    color: #fff1dc;
-    font-size: 16px;
-}
-
-input::placeholder, textarea::placeholder {
-    color: #cdbba9;
-}
-
-select option {
-    background: #392a30;
-}
-
-/* Wishing tree */
-
-.tree {
-    font-size: 100px;
-    filter: drop-shadow(0 0 20px #e9c16b55);
-}
-
-.wishes {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 10px;
-}
-
-.wish {
-    background: #f3d69b;
-    color: #523622;
-    padding: 12px;
-    border-radius: 5px;
-    max-width: 180px;
-    overflow-wrap: anywhere;
-    transform: rotate(-3deg);
-}
-
-/* Snowfall */
-
-.snowflake {
-    position: fixed;
-    top: -20px;
-    color: white;
+    height: 100%;
     pointer-events: none;
-    z-index: 10;
-    animation: snowfall linear infinite;
+    z-index: 40;
 }
 
-@keyframes snowfall {
-    to {
-        transform: translateY(110vh) rotate(360deg);
-    }
+.secret {
+    font-size: 32px;
+    background: none;
+    color: var(--gold);
 }
 
-.confetti {
-    position: fixed;
-    top: -20px;
-    width: 9px;
-    height: 14px;
-    pointer-events: none;
-    z-index: 99;
-    animation: snowfall 3s linear forwards;
-}
-
-footer {
-    color: #c5a88c;
-    padding: 30px 0;
+.note {
+    font-size: 12px;
+    opacity: .65;
 }
 
 @media (prefers-reduced-motion: reduce) {
-    *, *::before, *::after {
-        animation: none !important;
-        transition: none !important;
+    *, *:before, *:after {
+        animation-duration: .01s !important;
+        transition-duration: .01s !important;
     }
+    .snow { display: none; }
 }
 </style>
 </head>
 
 <body>
 
-<div class="lights" id="lights"></div>
+<div id="sky"></div>
+<canvas id="fireworks"></canvas>
+<div class="progress" id="progress"></div>
 
-<div class="container">
+<button class="sound" id="soundButton"
+        onclick="toggleSound()"
+        aria-label="Toggle sound">🔇</button>
 
-<!-- Entrance screen -->
+<!-- CHAPTER ONE -->
 
-<section id="entrance">
+<section class="scene active" id="scene0">
 
-    <p class="subtitle">A little celebration of new beginnings</p>
+    <div class="content">
 
-    <h1>You're Invited!</h1>
-
-    <p>Something special awaits behind our door.</p>
-
-    <div class="house">
-        <div class="roof"></div>
-        <div class="wall">
-            <div class="window left"></div>
-            <div class="window right"></div>
-
-            <div class="door" id="door"
-                 onclick="openDoor()">
-                <div class="wreath">🎄</div>
-                <div class="knob"></div>
-            </div>
+        <div class="eyebrow">
+            A little magical adventure
         </div>
+
+        <h1>The Road<br>to 2027</h1>
+
+        <p>
+            Somewhere on a quiet winter night,
+            a little home is waiting for someone special.
+        </p>
+
+        <div class="house">
+            <div class="roof"></div>
+            <div class="wall">
+                <div class="window left"></div>
+                <div class="window right"></div>
+                <div class="door">🌿</div>
+            </div>
+            <div class="ground"></div>
+        </div>
+
+        <input id="guestName"
+               maxlength="60"
+               placeholder="What's your name?"
+               autocomplete="given-name">
+
+        <button onclick="beginJourney()">
+            Begin my adventure ✨
+        </button>
+
+        <p class="note">
+            An invitation made with love
+        </p>
+
     </div>
-
-    <button onclick="openDoor()">
-        🚪 Knock Knock!
-    </button>
-
-    <p class="subtitle">Tap to come inside</p>
 
 </section>
 
-<!-- Main invitation -->
+<!-- CHAPTER TWO -->
 
-<main id="party" class="hidden">
+<section class="scene" id="scene1">
 
-    <p class="subtitle">Together is our favourite place to be</p>
+    <div class="content">
 
-    <h1>Cheers to 2027!</h1>
+        <div class="eyebrow">Chapter One</div>
 
-    <p>
-        Let's welcome the New Year together with
-        laughter, love, good food and beautiful memories.
-    </p>
+        <h1>Follow<br>the lights</h1>
 
-    <div class="card">
+        <p id="journeyMessage"></p>
 
-        <img src="couple.gif"
-             id="couple"
-             class="couple"
-             alt="Our animated dancing hosts">
+        <div class="house">
+            <div class="roof"></div>
+            <div class="wall">
+                <div class="window left"></div>
+                <div class="window right"></div>
+                <button class="door"
+                        id="frontDoor"
+                        onclick="knock()"
+                        aria-label="Knock on the door">
+                    🌿
+                </button>
+            </div>
+            <div class="ground"></div>
+        </div>
 
-        <h2>Make us dance!</h2>
+        <div class="footprints" id="footprints"></div>
 
-        <button onclick="dance('bhangra')">
-            🥁 Bhangra
+        <button id="walkButton" onclick="walk()">
+            Take a step 👣
         </button>
 
-        <button onclick="dance('bollywood')">
-            💃 Bollywood
-        </button>
-
-        <button onclick="dance('funny')">
-            😂 Funny Dance
-        </button>
-
-        <p id="danceMessage">
-            Pick your favourite dance!
+        <p id="doorMessage">
+            Take three steps to reach our door.
         </p>
 
     </div>
 
-    <div class="card">
+</section>
 
-        <h2>Let's Celebrate Together</h2>
+<!-- CHAPTER THREE -->
 
-        <p>Thursday, December 31, 2026</p>
+<section class="scene" id="scene2">
 
-        <h2>6:30 PM</h2>
+    <div class="content">
+
+        <div class="eyebrow">Chapter Two</div>
+
+        <h1 id="welcomeTitle">Welcome!</h1>
 
         <p>
-            27-40 Zinfandel Drive<br>
-            Stoney Creek, Ontario<br>
-            L8E 0L1
+            You made it! But there's one little tradition
+            before we reveal the invitation...
         </p>
 
-        <a class="btn"
-           target="_blank"
-           rel="noopener"
-           href="https://www.google.com/maps/search/?api=1&query=27-40+Zinfandel+Drive+Stoney+Creek+Ontario">
-            📍 Get Directions
-        </a>
+        <div class="dance-floor">
 
-        <button onclick="addCalendar()">
-            📅 Add to Calendar
+            <img src="couple.gif"
+                 class="hosts"
+                 id="hosts"
+                 alt="Your animated party hosts"
+                 onerror="this.hidden=true;
+                 document.getElementById('hostFallback').hidden=false">
+
+            <div id="hostFallback"
+                 hidden
+                 style="font-size:80px">
+                💃 🕺
+            </div>
+
+        </div>
+
+        <h2>The Bhangra Challenge</h2>
+
+        <p>
+            Tap the glowing drum or dance button.
+            Complete six moves to unlock the next chapter.
+        </p>
+
+        <div class="beats" id="beats"></div>
+
+        <button class="dance-button"
+                id="drum"
+                onclick="hitBeat('drum')"
+                aria-label="Drum">
+            🥁
+        </button>
+
+        <button class="dance-button"
+                id="dance"
+                onclick="hitBeat('dance')"
+                aria-label="Dance">
+            💃
+        </button>
+
+        <p id="danceStatus">Let's see your moves!</p>
+
+        <button class="secondary" onclick="go(3)">
+            Skip challenge
         </button>
 
     </div>
 
-    <!-- Countdown -->
+</section>
 
-    <div class="card">
+<!-- CHAPTER FOUR -->
 
-        <h2>The Celebration Begins In</h2>
+<section class="scene" id="scene3">
+
+    <div class="content">
+
+        <div class="eyebrow">Chapter Three</div>
+
+        <h1>A wish<br>for tomorrow</h1>
+
+        <p>
+            Before we say goodbye to 2026,
+            let's send a little hope into the universe.
+        </p>
+
+        <div class="lantern" id="lantern"></div>
+
+        <textarea id="wish"
+                  rows="3"
+                  maxlength="250"
+                  placeholder="My wish for 2027 is..."></textarea>
+
+        <button onclick="releaseWish()">
+            Release my lantern 🏮
+        </button>
+
+        <button class="secondary" onclick="revealInvite()">
+            Continue without a wish
+        </button>
+
+        <p id="wishMessage"></p>
+
+    </div>
+
+</section>
+
+<!-- CHAPTER FIVE -->
+
+<section class="scene" id="scene4">
+
+    <div class="content">
+
+        <div class="eyebrow">The Grand Reveal</div>
+
+        <h1>You're invited!</h1>
+
+        <p>
+            The best part of a New Year
+            is the people we welcome it with.
+        </p>
+
+        <div class="ticket">
+
+            <div class="ticket-label">
+                EXCLUSIVE FAMILY INVITATION
+            </div>
+
+            <h1>2027</h1>
+
+            <div class="ticket-name" id="ticketName"></div>
+
+            <p>YOUR GOLDEN TICKET</p>
+
+            <hr>
+
+            <h2>New Year's Eve</h2>
+
+            <p>
+                Thursday, December 31, 2026
+                <br>
+                <strong>6:30 PM</strong>
+            </p>
+
+            <p>
+                27-40 Zinfandel Drive<br>
+                Stoney Creek, Ontario<br>
+                L8E 0L1
+            </p>
+
+            <hr>
+
+            <div class="barcode"></div>
+
+            <div class="ticket-label" id="ticketNumber"></div>
+
+            <p style="font-size:12px">
+                Valid for unlimited laughter,
+                hugs and beautiful memories.
+            </p>
+
+        </div>
+
+        <h2>Until we celebrate together</h2>
 
         <div class="countdown">
 
-            <div class="timebox">
+            <div>
                 <strong id="days">00</strong>
                 <small>Days</small>
             </div>
 
-            <div class="timebox">
+            <div>
                 <strong id="hours">00</strong>
                 <small>Hours</small>
             </div>
 
-            <div class="timebox">
+            <div>
                 <strong id="minutes">00</strong>
                 <small>Minutes</small>
             </div>
 
-            <div class="timebox">
+            <div>
                 <strong id="seconds">00</strong>
                 <small>Seconds</small>
             </div>
 
         </div>
-    </div>
 
-    <!-- RSVP -->
+        <button onclick="go(5)">
+            Accept my golden ticket ❤️
+        </button>
 
-    <div class="card">
+        <a class="button secondary"
+           href="https://www.google.com/maps/search/?api=1&query=27-40+Zinfandel+Drive+Stoney+Creek+Ontario+L8E+0L1"
+           target="_blank"
+           rel="noopener">
+            📍 Directions
+        </a>
 
-        <h2>💌 Will You Join Us?</h2>
-
-        <p>Our celebration wouldn't be the same without you.</p>
-
-        <form onsubmit="sendRSVP(event)">
-
-            <input id="guestName"
-                   placeholder="Your name"
-                   required>
-
-            <select id="attendance">
-                <option value="Yes, we are coming!">
-                    Count us in!
-                </option>
-                <option value="Maybe">
-                    Maybe
-                </option>
-                <option value="Unfortunately, we cannot attend">
-                    Unable to attend
-                </option>
-            </select>
-
-            <input id="guestCount"
-                   type="number"
-                   min="1"
-                   max="30"
-                   placeholder="Number of guests"
-                   value="1"
-                   required>
-
-            <button type="submit">
-                Send RSVP via WhatsApp
-            </button>
-
-        </form>
-    </div>
-
-    <!-- Wishing tree -->
-
-    <div class="card">
-
-        <h2>🌟 Our New Year Wishing Tree</h2>
-
-        <div class="tree">🎄</div>
-
-        <p>Leave a little wish for 2027.</p>
-
-        <form onsubmit="addWish(event)">
-
-            <input id="wishName"
-                   placeholder="Your name"
-                   required>
-
-            <textarea id="wishText"
-                      maxlength="200"
-                      placeholder="My wish for 2027..."
-                      required></textarea>
-
-            <button type="submit">
-                Hang My Wish ✨
-            </button>
-
-        </form>
-
-        <div class="wishes" id="wishes"></div>
-
-        <button onclick="shareWish()">
-            Share Wish with Hosts
+        <button class="secondary" onclick="addCalendar()">
+            📅 Save the date
         </button>
 
     </div>
 
-    <!-- Guest DJ -->
+</section>
 
-    <div class="card">
+<!-- CHAPTER SIX -->
 
-        <h2>🎵 Be Our Guest DJ</h2>
+<section class="scene" id="scene5">
 
-        <p>What song should we dance to?</p>
+    <div class="content">
 
-        <form onsubmit="sendSong(event)">
+        <div class="eyebrow">One last little thing</div>
 
-            <input id="songName"
-                   placeholder="Song name and artist"
-                   required>
+        <h1>Let's make<br>memories</h1>
 
-            <button type="submit">
-                Request Song
+        <div class="panel">
+
+            <h2>Your RSVP</h2>
+
+            <form onsubmit="sendRSVP(event)">
+
+                <select id="attendance">
+                    <option value="Coming">
+                        Count us in!
+                    </option>
+                    <option value="Maybe">
+                        Maybe
+                    </option>
+                    <option value="Unable to attend">
+                        Unable to attend
+                    </option>
+                </select>
+
+                <input type="number"
+                       id="guestCount"
+                       min="1"
+                       max="30"
+                       value="1"
+                       aria-label="Number of guests"
+                       required>
+
+                <p>Number of people attending</p>
+
+                <input id="song"
+                       placeholder="Your favourite party song">
+
+                <textarea id="message"
+                          placeholder="A little message for us..."
+                          rows="3"></textarea>
+
+                <button type="submit">
+                    Send RSVP via WhatsApp 💌
+                </button>
+
+            </form>
+
+        </div>
+
+        <div class="panel">
+
+            <h2>A secret surprise</h2>
+
+            <p>
+                Every guest gets a special mission
+                for the evening.
+            </p>
+
+            <button class="secret"
+                    onclick="secretMission()"
+                    aria-label="Open surprise gift">
+                🎁
             </button>
 
-        </form>
-    </div>
+            <p id="mission">Tap your gift to discover it.</p>
 
-    <!-- Surprise game -->
+        </div>
 
-    <div class="card">
+        <p>
+            From our family to yours,<br>
+            with love and warm wishes.
+        </p>
 
-        <h2>🎁 Your Secret Party Challenge</h2>
+        <h2>See you soon! ❤️</h2>
 
-        <p>Open your surprise gift!</p>
-
-        <button onclick="revealChallenge()">
-            🎁 Open Gift
+        <button class="secondary"
+                onclick="location.reload()">
+            Replay the adventure
         </button>
 
-        <p id="challenge"></p>
-
     </div>
 
-    <footer>
-        From our family to yours ❤️<br>
-        Here's to love, happiness and new beginnings.
-        <br><br>
-        <button onclick="location.reload()">
-            Replay Invitation
-        </button>
-    </footer>
-
-</main>
-</div>
+</section>
 
 <script>
 
-// CONFIGURATION
-// Enter your WhatsApp number with country code.
-// Example format: 14165551234
-// Leave empty to let guests select a contact.
+/* =====================================
+   CONFIGURATION
+===================================== */
 
 const HOST_PHONE = "";
 
@@ -597,75 +930,279 @@ const PARTY_DATE = new Date(
     "2026-12-31T18:30:00-05:00"
 );
 
-// Fairy lights
+let guest = "";
+let currentScene = 0;
+let steps = 0;
+let knocks = 0;
+let score = 0;
+let soundEnabled = false;
+let audioContext;
+let wishReleased = false;
+let target = "drum";
 
-for (let i = 0; i < 16; i++) {
-    const bulb = document.createElement("div");
-    bulb.className = "bulb";
-    document.getElementById("lights").appendChild(bulb);
+const reducedMotion = window.matchMedia(
+    "(prefers-reduced-motion: reduce)"
+).matches;
+
+const $ = id => document.getElementById(id);
+
+/* Personalized links:
+   index.html?guest=Simran
+*/
+
+const params = new URLSearchParams(location.search);
+
+if (params.get("guest")) {
+    $("guestName").value =
+        params.get("guest").slice(0,60);
 }
 
-// Open entrance
+/* Chapter navigation */
 
-let doorOpened = false;
-
-function openDoor() {
-
-    if (doorOpened) return;
-    doorOpened = true;
-
-    document.getElementById("door")
-        .classList.add("open");
-
-    setTimeout(() => {
-
-        document.getElementById("entrance")
-            .classList.add("hidden");
-
-        document.getElementById("party")
-            .classList.remove("hidden");
-
-        celebrate();
-
-        window.scrollTo({
-            top: 0,
-            behavior: "smooth"
-        });
-
-    }, 1000);
+for (let i = 0; i < 6; i++) {
+    $("progress").appendChild(
+        document.createElement("span")
+    );
 }
 
-// Dance controls
-
-function dance(style) {
-
-    const couple = document.getElementById("couple");
-
-    couple.className = "couple";
-
-    void couple.offsetWidth;
-
-    couple.classList.add(style);
-
-    const messages = {
-        bhangra: "Balle Balle! 🥁",
-        bollywood: "It's Bollywood time! 💃",
-        funny: "Our secret dance moves! 😂"
-    };
-
-    document.getElementById("danceMessage")
-        .textContent = messages[style];
-
-    celebrate();
+function updateProgress() {
+    [...$("progress").children].forEach((el,i) => {
+        el.classList.toggle("done", i <= currentScene);
+    });
 }
 
-// Countdown
+function go(scene) {
+
+    $("scene" + currentScene)
+        .classList.remove("active");
+
+    currentScene = scene;
+
+    $("scene" + scene)
+        .classList.add("active");
+
+    updateProgress();
+
+    window.scrollTo(0,0);
+
+    playTone(523,.2);
+}
+
+updateProgress();
+
+/* Begin the story */
+
+function beginJourney() {
+
+    guest = $("guestName").value.trim();
+
+    if (!guest) {
+        $("guestName").focus();
+        return;
+    }
+
+    $("journeyMessage").textContent =
+        guest + ", follow the footprints. " +
+        "Something wonderful is waiting for you.";
+
+    $("welcomeTitle").textContent =
+        "Welcome, " + guest + "!";
+
+    $("ticketName").textContent = guest;
+
+    let hash = 0;
+
+    for (const c of guest) {
+        hash = (hash * 31 + c.charCodeAt(0)) >>> 0;
+    }
+
+    $("ticketNumber").textContent =
+        "NY27-" + String(hash % 100000).padStart(5,"0");
+
+    go(1);
+}
+
+/* Walk towards the house */
+
+function walk() {
+
+    if (steps >= 3) return;
+
+    steps++;
+
+    $("footprints").textContent += "👣";
+
+    playTone(200 + steps * 80,.12);
+
+    if (steps === 3) {
+
+        $("walkButton").hidden = true;
+
+        $("doorMessage").textContent =
+            "You're here! Knock on the door three times.";
+
+    } else {
+
+        $("doorMessage").textContent =
+            "A little closer... " + (3-steps) +
+            " steps remaining.";
+    }
+}
+
+/* Knock on the door */
+
+function knock() {
+
+    if (steps < 3) {
+        $("doorMessage").textContent =
+            "Follow the footprints first!";
+        return;
+    }
+
+    if (knocks >= 3) return;
+
+    knocks++;
+
+    playTone(110,.12);
+
+    $("doorMessage").textContent =
+        "Knock! ".repeat(knocks);
+
+    if (knocks === 3) {
+
+        $("frontDoor").classList.add("open");
+
+        $("doorMessage").textContent =
+            "Come on in, " + guest + "!";
+
+        setTimeout(() => {
+            go(2);
+            burst();
+        }, reducedMotion ? 50 : 1000);
+    }
+}
+
+/* Interactive dance game */
+
+for (let i = 0; i < 6; i++) {
+
+    const beat = document.createElement("div");
+
+    beat.className = "beat";
+
+    $("beats").appendChild(beat);
+}
+
+function setTarget() {
+
+    target = Math.random() > .5 ? "drum" : "dance";
+
+    $("drum").classList.toggle(
+        "target", target === "drum"
+    );
+
+    $("dance").classList.toggle(
+        "target", target === "dance"
+    );
+}
+
+setTarget();
+
+function hitBeat(button) {
+
+    if (score >= 6) return;
+
+    if (button !== target) {
+
+        $("danceStatus").textContent =
+            "Oops! Follow the glowing button.";
+
+        playTone(140,.15);
+        return;
+    }
+
+    score++;
+
+    $("beats").children[score-1]
+        .classList.add("hit");
+
+    $("hosts").classList.add("dancing");
+
+    $("hostFallback").classList.add("dancing");
+
+    playTone(300 + score * 80,.18);
+
+    const messages = [
+        "That's the spirit!",
+        "Balle Balle!",
+        "Look at those moves!",
+        "You're a superstar!",
+        "Almost there!",
+        "Official party dancer!"
+    ];
+
+    $("danceStatus").textContent =
+        messages[score-1];
+
+    if (score === 6) {
+
+        burst();
+
+        setTimeout(() => go(3), 1300);
+
+    } else {
+
+        setTarget();
+    }
+}
+
+/* Wish lantern */
+
+function releaseWish() {
+
+    if (wishReleased) return;
+
+    if (!$("wish").value.trim()) {
+
+        $("wish").focus();
+        return;
+    }
+
+    wishReleased = true;
+
+    $("lantern").classList.add("released");
+
+    $("wishMessage").textContent =
+        "May your wish find its way to the stars.";
+
+    playTone(660,.6);
+
+    setTimeout(
+        revealInvite,
+        reducedMotion ? 50 : 2500
+    );
+}
+
+/* Reveal the golden ticket */
+
+function revealInvite() {
+
+    if (currentScene !== 3) return;
+
+    go(4);
+
+    burst();
+
+    setTimeout(burst,500);
+    setTimeout(burst,1000);
+}
+
+/* Countdown */
 
 function updateCountdown() {
 
     const diff = Math.max(
-        0,
-        PARTY_DATE.getTime() - Date.now()
+        0, PARTY_DATE.getTime() - Date.now()
     );
 
     const values = {
@@ -675,202 +1212,325 @@ function updateCountdown() {
         seconds: Math.floor(diff / 1000) % 60
     };
 
-    Object.entries(values).forEach(([id, value]) => {
-        document.getElementById(id).textContent =
-            String(value).padStart(2, "0");
+    Object.entries(values).forEach(([id,value]) => {
+
+        $(id).textContent =
+            String(value).padStart(2,"0");
     });
 }
 
 updateCountdown();
-setInterval(updateCountdown, 1000);
 
-// WhatsApp sharing
+setInterval(updateCountdown,1000);
 
-function whatsapp(message) {
-
-    const url = "https://wa.me/" +
-        HOST_PHONE +
-        "?text=" +
-        encodeURIComponent(message);
-
-    window.open(url, "_blank", "noopener");
-}
-
-// RSVP
+/* WhatsApp RSVP */
 
 function sendRSVP(event) {
 
     event.preventDefault();
 
-    const name = document.getElementById("guestName").value;
-    const status = document.getElementById("attendance").value;
-    const count = document.getElementById("guestCount").value;
+    const status = $("attendance").value;
 
-    whatsapp(
-        "🎉 New Year Party RSVP\n\n" +
-        "Name: " + name + "\n" +
-        "Response: " + status + "\n" +
-        "Guests: " + count
-    );
+    const count = status === "Unable to attend"
+        ? 0 : $("guestCount").value;
 
-    celebrate();
-}
+    const message = [
+        "🎉 THE ROAD TO 2027",
+        "",
+        "Guest: " + guest,
+        "RSVP: " + status,
+        "Attendees: " + count,
+        "Song request: " + ($("song").value || "None"),
+        "New Year wish: " + ($("wish").value || "None"),
+        "Message: " + ($("message").value || "None"),
+        "",
+        "Sent with love ❤️"
+    ].join("\n");
 
-// Wishing tree
-
-let lastWish = "";
-
-function addWish(event) {
-
-    event.preventDefault();
-
-    const name = document.getElementById("wishName").value;
-    const wish = document.getElementById("wishText").value;
-
-    const note = document.createElement("div");
-
-    note.className = "wish";
-    note.textContent = "⭐ " + wish + " — " + name;
-
-    document.getElementById("wishes").appendChild(note);
-
-    lastWish = "🌟 New Year Wish\n\n" +
-        wish + "\n\nFrom: " + name;
-
-    document.getElementById("wishText").value = "";
-
-    celebrate();
-}
-
-function shareWish() {
-
-    if (!lastWish) {
-        alert("Please add your wish first!");
-        return;
-    }
-
-    whatsapp(lastWish);
-}
-
-// Song requests
-
-function sendSong(event) {
-
-    event.preventDefault();
-
-    const song = document.getElementById("songName").value;
-
-    whatsapp(
-        "🎵 New Year Party Song Request\n\n" + song
+    window.open(
+        "https://wa.me/" + HOST_PHONE +
+        "?text=" + encodeURIComponent(message),
+        "_blank",
+        "noopener"
     );
 }
 
-// Secret challenges
+/* Secret party missions */
 
-const challenges = [
-    "Perform a 15-second Bhangra dance!",
-    "Share your funniest memory of 2026.",
-    "Take a funny selfie with the hosts.",
-    "Teach everyone your signature dance move.",
-    "Give someone a heartfelt compliment.",
-    "Make a New Year toast for everyone.",
-    "Sing your favourite song for 10 seconds."
+const missions = [
+    "Start a surprise Bhangra dance!",
+    "Take a selfie with every family.",
+    "Make someone laugh before midnight.",
+    "Share your happiest memory of 2026.",
+    "Give three people a heartfelt compliment.",
+    "Lead the New Year countdown!",
+    "Teach someone your favourite dance move.",
+    "Make a toast to friendship and family."
 ];
 
-function revealChallenge() {
+let missionIndex = -1;
 
-    const index = Math.floor(
-        Math.random() * challenges.length
-    );
+function secretMission() {
 
-    document.getElementById("challenge").textContent =
-        challenges[index];
+    if (missionIndex === -1) {
 
-    celebrate();
+        missionIndex = Math.floor(
+            Math.random() * missions.length
+        );
+
+        burst();
+    }
+
+    $("mission").textContent =
+        missions[missionIndex];
 }
 
-// Calendar event
+/* Original synthesized sound effects */
+
+function toggleSound() {
+
+    soundEnabled = !soundEnabled;
+
+    $("soundButton").textContent =
+        soundEnabled ? "🔊" : "🔇";
+
+    if (soundEnabled) {
+        playTone(523,.2);
+    }
+}
+
+function playTone(frequency,duration) {
+
+    if (!soundEnabled) return;
+
+    const Audio = window.AudioContext ||
+                  window.webkitAudioContext;
+
+    if (!Audio) return;
+
+    try {
+
+        audioContext = audioContext || new Audio();
+
+        if (audioContext.state === "suspended") {
+            audioContext.resume();
+        }
+
+        const oscillator =
+            audioContext.createOscillator();
+
+        const gain =
+            audioContext.createGain();
+
+        oscillator.type = "sine";
+
+        oscillator.frequency.value = frequency;
+
+        gain.gain.setValueAtTime(
+            .08,audioContext.currentTime
+        );
+
+        gain.gain.exponentialRampToValueAtTime(
+            .001,audioContext.currentTime + duration
+        );
+
+        oscillator.connect(gain);
+
+        gain.connect(audioContext.destination);
+
+        oscillator.start();
+
+        oscillator.stop(
+            audioContext.currentTime + duration
+        );
+
+    } catch (error) {
+        console.log("Audio unavailable");
+    }
+}
+
+/* Calendar download */
 
 function addCalendar() {
 
-    const ics = [
+    const stamp = new Date().toISOString()
+        .replace(/[-:]/g,"")
+        .replace(/\.\d{3}/,"");
+
+    const calendar = [
         "BEGIN:VCALENDAR",
         "VERSION:2.0",
-        "PRODID:-//New Year Party//EN",
+        "PRODID:-//Family New Year//EN",
         "BEGIN:VEVENT",
-        "UID:newyear2027@family-party",
-        "DTSTAMP:" + new Date().toISOString()
-            .replace(/[-:]/g, "")
-            .replace(/\.\d{3}/, ""),
+        "UID:family-newyear-2027@invitation",
+        "DTSTAMP:" + stamp,
         "DTSTART:20261231T233000Z",
-        "SUMMARY:New Year Party 2027",
+        "SUMMARY:New Year's Eve Family Party",
         "LOCATION:27-40 Zinfandel Drive\\, Stoney Creek\\, ON L8E 0L1",
-        "DESCRIPTION:Let's celebrate the New Year together!",
         "END:VEVENT",
         "END:VCALENDAR"
     ].join("\r\n");
 
-    const blob = new Blob(
-        [ics],
-        { type: "text/calendar;charset=utf-8" }
+    const url = URL.createObjectURL(
+        new Blob([calendar],{
+            type:"text/calendar;charset=utf-8"
+        })
     );
 
-    const url = URL.createObjectURL(blob);
     const link = document.createElement("a");
 
     link.href = url;
     link.download = "new-year-party.ics";
     link.click();
 
-    setTimeout(() => URL.revokeObjectURL(url), 1000);
+    setTimeout(() => URL.revokeObjectURL(url),1000);
 }
 
-// Snowfall
+/* Stars and snowfall */
 
-for (let i = 0; i < 35; i++) {
+for (let i = 0; i < 65; i++) {
 
-    const snow = document.createElement("div");
+    const star = document.createElement("div");
 
-    snow.className = "snowflake";
-    snow.textContent = "❄";
+    star.className = "star";
 
-    snow.style.left = Math.random() * 100 + "vw";
-    snow.style.fontSize = (6 + Math.random() * 12) + "px";
-    snow.style.opacity = Math.random() * .6 + .2;
-    snow.style.animationDuration = (7 + Math.random() * 10) + "s";
-    snow.style.animationDelay = -Math.random() * 15 + "s";
+    star.style.left = Math.random()*100+"%";
+    star.style.top = Math.random()*100+"%";
 
-    document.body.appendChild(snow);
+    const size = 1 + Math.random()*2;
+
+    star.style.width = size+"px";
+    star.style.height = size+"px";
+
+    star.style.animationDelay =
+        Math.random()*4+"s";
+
+    $("sky").appendChild(star);
 }
 
-// Confetti
+if (!reducedMotion) {
 
-function celebrate() {
+    for (let i = 0; i < 35; i++) {
+
+        const snow = document.createElement("div");
+
+        snow.className = "snow";
+        snow.textContent = "❄";
+
+        snow.style.left = Math.random()*100+"%";
+
+        snow.style.fontSize =
+            (5+Math.random()*10)+"px";
+
+        snow.style.opacity =
+            .2+Math.random()*.5;
+
+        snow.style.animationDuration =
+            (8+Math.random()*12)+"s";
+
+        snow.style.animationDelay =
+            -Math.random()*20+"s";
+
+        $("sky").appendChild(snow);
+    }
+}
+
+/* Canvas fireworks */
+
+const canvas = $("fireworks");
+
+const ctx = canvas.getContext("2d");
+
+let particles = [];
+let animating = false;
+
+function resizeCanvas() {
+
+    canvas.width = innerWidth;
+    canvas.height = innerHeight;
+}
+
+resizeCanvas();
+
+window.addEventListener("resize",resizeCanvas);
+
+function burst() {
+
+    if (reducedMotion || !ctx) return;
 
     const colors = [
-        "#ffda91",
-        "#e5a75c",
+        "#ffd88c",
         "#ffffff",
-        "#b75050",
-        "#8bb79a"
+        "#ff9f69",
+        "#e9a7bc",
+        "#c1dbab"
     ];
 
-    for (let i = 0; i < 45; i++) {
+    for (let b = 0; b < 3; b++) {
 
-        const piece = document.createElement("div");
+        const x = canvas.width*(.15+Math.random()*.7);
 
-        piece.className = "confetti";
-        piece.style.left = Math.random() * 100 + "vw";
+        const y = canvas.height*(.15+Math.random()*.4);
 
-        piece.style.background =
-            colors[Math.floor(Math.random() * colors.length)];
+        for (let i = 0; i < 65; i++) {
 
-        piece.style.animationDelay =
-            Math.random() * .6 + "s";
+            const angle = Math.random()*Math.PI*2;
 
-        document.body.appendChild(piece);
+            const speed = 1+Math.random()*5;
 
-        setTimeout(() => piece.remove(), 4000);
+            particles.push({
+                x,y,
+                vx: Math.cos(angle)*speed,
+                vy: Math.sin(angle)*speed,
+                life: 1,
+                color: colors[
+                    Math.floor(Math.random()*colors.length)
+                ]
+            });
+        }
+    }
+
+    if (!animating) {
+
+        animating = true;
+
+        requestAnimationFrame(renderFireworks);
+    }
+}
+
+function renderFireworks() {
+
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+
+    particles = particles.filter(p => p.life > 0);
+
+    particles.forEach(p => {
+
+        p.x += p.vx;
+        p.y += p.vy;
+        p.vy += .035;
+        p.life -= .014;
+
+        ctx.globalAlpha = Math.max(0,p.life);
+
+        ctx.fillStyle = p.color;
+
+        ctx.beginPath();
+
+        ctx.arc(p.x,p.y,2,0,Math.PI*2);
+
+        ctx.fill();
+    });
+
+    ctx.globalAlpha = 1;
+
+    if (particles.length) {
+
+        requestAnimationFrame(renderFireworks);
+
+    } else {
+
+        animating = false;
     }
 }
 
