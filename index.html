@@ -90,4 +90,428 @@ h2{font-size:clamp(1.9rem,7vw,2.8rem);margin-bottom:24px;color:var(--gold)}
 #count div{border:1px solid #ffd78a66;border-radius:16px;padding:14px 0;background:#0003}
 #count b{display:block;font-size:clamp(2.1rem,10vw,4rem);line-height:1.1;font-variant-numeric:tabular-nums lining-nums;text-shadow:0 0 18px #ffd78acc}
 #count b.tick{animation:tick .5s}
-@keyframes tick{from{opacity:.3;trans
+@keyframes tick{from{opacity:.3;transform:translateY(-6px)}}
+#count span{font-size:.7rem;letter-spacing:.18em;text-transform:uppercase;color:var(--gold)}
+#hosts{width:min(360px,100%);margin:0 auto 24px;display:block}
+.person{animation:sway 3.2s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:bottom}
+.person.two{animation-delay:-3.2s}
+@keyframes sway{from{transform:rotate(-2deg)}to{transform:rotate(2deg)}}
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .9s,transform .9s}
+.reveal.in{opacity:1;transform:none}
+#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:30}
+#sound{position:fixed;right:10px;top:calc(10px + env(safe-area-inset-top));z-index:40;width:44px;height:44px;border-radius:50%;border:1px solid var(--gold);background:#490b28dd;color:var(--gold);display:none;place-items:center}
+#sound.show{display:grid}
+#sound[aria-pressed=false] .on,#sound[aria-pressed=true] .off{display:none}
+#modal{position:fixed;inset:0;z-index:50;background:#1d0310f2;display:none;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:20px;text-align:center}
+#modal.show{display:flex}
+#modal img{max-width:100%;max-height:68vh;border-radius:12px}
+#modal .actions{margin:0}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition-duration:.01s!important;transition-delay:0s!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body class="sealed">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+ <linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff1c4"/><stop offset=".35" stop-color="#d9a552"/><stop offset=".65" stop-color="#ffe3a8"/><stop offset="1" stop-color="#8d5d22"/></linearGradient>
+ <radialGradient id="wax" cx=".35" cy=".3" r=".8"><stop stop-color="#fff3c9"/><stop offset=".45" stop-color="#e0ad58"/><stop offset="1" stop-color="#8a5a1e"/></radialGradient>
+ <linearGradient id="champ" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#ffeab0" stop-opacity=".95"/><stop offset="1" stop-color="#d99a35" stop-opacity=".9"/></linearGradient>
+ <linearGradient id="glass" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#fff" stop-opacity=".4"/><stop offset=".3" stop-color="#fff" stop-opacity=".04"/><stop offset=".8" stop-color="#fff" stop-opacity=".08"/><stop offset="1" stop-color="#fff" stop-opacity=".35"/></linearGradient>
+</defs></svg>
+
+<div id="env" role="dialog" aria-label="Your sealed invitation">
+ <div class="layer" style="background:radial-gradient(circle at 50% 35%,#ffe9b8,#c77a3d 35%,#5c0b30 75%)"></div>
+ <div class="layer side"><div class="layer silk"></div></div>
+ <div class="layer side"><div class="layer silk"></div></div>
+ <div class="layer bottom"><div class="layer silk"></div></div>
+ <svg class="foilsvg" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true" style="z-index:2"><path d="M0 100L50 47L100 100M0 0L44 44M100 0L56 44"/></svg>
+ <div class="shade"><i></i></div>
+ <div id="flap">
+  <div class="face silk"><svg class="foilsvg" viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M0 1L50 99L100 1M5 1L50 90L95 1"/></svg></div>
+  <div class="face back"></div>
+ </div>
+ <svg class="foilsvg" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true" style="z-index:2;inset:10px;width:calc(100% - 20px);height:calc(100% - 20px)"><rect width="100" height="100"/></svg>
+ <div id="light"></div>
+ <div class="words" id="names"><div class="foil" data-hosts></div></div>
+ <button id="seal" aria-label="Break the seal and open your invitation"></button>
+ <div class="words" id="invite"><p id="to"></p><p id="tagline"></p></div>
+ <p class="words" id="hint">Touch to unseal</p>
+</div>
+
+<main inert>
+ <section class="hero">
+  <h1 class="foil" id="year"></h1>
+  <svg id="toast" viewBox="0 0 260 220" role="img" aria-label="Two champagne glasses clinking. Tap to toast again."></svg>
+  <div class="card message" id="welcome"></div>
+ </section>
+ <section class="reveal">
+  <h2>The Celebration</h2>
+  <div class="grid" id="details"></div>
+  <div class="actions">
+   <a class="btn primary" id="maps" target="_blank" rel="noopener">Get directions</a>
+   <button class="btn" id="ics">Add to Apple / Outlook</button>
+   <a class="btn" id="gcal" target="_blank" rel="noopener">Add to Google Calendar</a>
+  </div>
+ </section>
+ <section class="reveal">
+  <h2 id="countTitle">Until we raise our glasses</h2>
+  <div id="count" role="timer"></div>
+ </section>
+ <section class="reveal">
+  <h2>Your Keepsake</h2>
+  <p>A personal invitation to save to your phone.</p>
+  <div class="actions"><button class="btn primary" id="keep">Create my keepsake</button></div>
+ </section>
+ <section class="reveal">
+  <div id="hosts"></div>
+  <p style="font-size:1.6rem;margin-bottom:16px">The best memories are made together. We can’t wait to celebrate with you.</p>
+  <p class="sign">With love,<br><span data-hosts></span></p>
+  <div class="actions"><button class="btn" id="replay">Relive the experience</button></div>
+ </section>
+</main>
+
+<canvas id="fx" aria-hidden="true"></canvas>
+<button id="sound" aria-label="Sound" aria-pressed="true">
+ <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 9h4l5-4v14l-5-4H4z"/><path class="on" d="M17 8q3 4 0 8M20 5q5 7 0 14"/><path class="off" d="M17 9l5 6M22 9l-5 6"/></svg>
+</button>
+<div id="modal" role="dialog" aria-modal="true" aria-label="Your keepsake">
+ <img id="keepImg" alt="Your personalised invitation">
+ <p>Tap Save, or press and hold the image.</p>
+ <div class="actions"><button class="btn primary" id="save">Save</button><button class="btn" id="close">Close</button></div>
+</div>
+
+<script>
+/* ========== EDIT YOUR EVENT HERE ========== */
+const CONFIG = {
+  hosts: "Sharan & Swarn",
+  initials: "S&S",
+  year: "2027",
+  tagline: "Join us for the first cheers of 2027",
+  welcome: "Let’s raise a glass to new beginnings, beautiful memories, endless laughter and another wonderful year together.",
+  start: "2026-12-31T18:30:00-05:00",   // -05:00 = Eastern Standard Time
+  end:   "2027-01-01T01:00:00-05:00",   // used for calendar entries
+  dateText: "Thursday, December 31, 2026",
+  timeText: "6:30 PM onwards",
+  address: ["27-40 Zinfandel Drive", "Stoney Creek, Ontario", "L8E 0L1"],
+  defaultGuest: "Our Dear Guest",
+  musicUrl: "",   // e.g. "music.mp3" (leave empty for built-in music)
+  hostsGif: ""    // e.g. "hosts.gif" (leave empty for built-in illustration)
+};
+/* ========================================== */
+
+const $ = s => document.querySelector(s);
+const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const guest = (new URLSearchParams(location.search).get("guest") || "").trim().slice(0, 40) || CONFIG.defaultGuest;
+const el = (tag, text, cls) => { const e = document.createElement(tag); e.textContent = text; if (cls) e.className = cls; return e; };
+
+/* ---------- content ---------- */
+document.querySelectorAll("[data-hosts]").forEach(e => e.textContent = CONFIG.hosts);
+$("#to").textContent = "For " + guest;
+$("#tagline").textContent = CONFIG.tagline;
+$("#year").textContent = CONFIG.year;
+const sign = el("p", "With love,", "sign");
+sign.append(document.createElement("br"), CONFIG.hosts);
+$("#welcome").append(el("p", "Dear " + guest + ",", "sign"), el("p", CONFIG.tagline + "."), el("p", CONFIG.welcome), sign);
+[["Hosts", CONFIG.hosts], ["Date", CONFIG.dateText], ["Time", CONFIG.timeText], ["Venue", CONFIG.address.join("\n")]].forEach(([k, v]) => {
+  const c = el("div", "", "card"); c.append(el("small", k), el("strong", v)); $("#details").append(c);
+});
+
+/* wax seal (two clipped copies make the break) */
+const scallop = Array.from({length: 72}, (_, i) => {
+  const a = i / 72 * Math.PI * 2, r = 47 + Math.sin(a * 11) * 1.6 + Math.sin(a * 5) * 1.1;
+  return (50 + r * Math.cos(a)).toFixed(1) + "," + (50 + r * Math.sin(a)).toFixed(1);
+}).join(" ");
+const sealSVG = `<svg viewBox="0 0 100 100" aria-hidden="true"><polygon points="${scallop}" fill="url(#wax)"/>
+<circle cx="50" cy="50" r="35" fill="none" stroke="#7a4d18" stroke-width="2.5" opacity=".6"/><circle cx="50" cy="51.5" r="35" fill="none" stroke="#fff0c0" opacity=".8"/>
+<circle cx="50" cy="50" r="30" fill="none" stroke="#7a4d18" stroke-dasharray="1 3"/>
+<g font-family="Cormorant Garamond,Didot,Georgia,serif" font-size="27" font-weight="700" font-style="italic" text-anchor="middle"><text x="50.8" y="60" fill="#fff4cc"></text><text x="50" y="59" fill="#6d4314"></text></g></svg>`;
+$("#seal").innerHTML = sealSVG + sealSVG;
+$("#seal").querySelectorAll("text").forEach(t => t.textContent = CONFIG.initials);
+
+/* champagne flutes */
+function flute(x) {
+  let bubbles = "";
+  for (let i = 0; i < 14; i++)
+    bubbles += `<circle class="bub" cx="${(Math.random() * 22 - 11).toFixed(1)}" cy="${(112 + Math.random() * 12).toFixed(1)}" r="${(.8 + Math.random() * 1.4).toFixed(1)}" style="animation-duration:${(1.4 + Math.random() * 1.6).toFixed(2)}s;animation-delay:-${(Math.random() * 3).toFixed(2)}s"/>`;
+  const bowl = "M-26 20C-30 65-24 112 0 132C24 112 30 65 26 20";
+  return `<g transform="translate(${x} 0)"><path d="M-26.5 46C-27 78-21 112 0 130C21 112 27 78 26.5 46Z" fill="url(#champ)"/>
+  <ellipse cy="46" rx="26.5" ry="3.5" fill="#fff3c4"/>${bubbles}
+  <path d="${bowl}Z" fill="url(#glass)"/><path d="${bowl}" fill="none" stroke="#fff3e8" stroke-width="1.4"/>
+  <ellipse cy="20" rx="26" ry="4" fill="none" stroke="url(#g)" stroke-width="1.8"/>
+  <path d="M-19 34C-21 65-17 92-8 110" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".55"/>
+  <path d="M-2 132L-1.5 200H1.5L2 132Z" fill="#fff3e8" opacity=".75"/><ellipse cy="204" rx="28" ry="5.5" fill="url(#glass)" stroke="#fff3e8"/></g>`;
+}
+$("#toast").innerHTML = `<g class="gl">${flute(80)}</g><g class="gr">${flute(180)}</g>`;
+
+/* closing illustration */
+function person(x, colour, dir, cls) {
+  return `<g class="person ${cls}"><g transform="translate(${x} 0)"><path d="M-38 190Q-36 100 0 100T38 190Z" fill="${colour}"/>
+  <circle cy="70" r="26" fill="#d99b72"/><path d="M-27 70Q-30 38 0 40T27 70Q14 52 0 53T-27 70" fill="#2a1013"/>
+  <path d="M-8 79q8 7 16 0" fill="none" stroke="#5a1f1f" stroke-width="2" stroke-linecap="round"/>
+  <circle cx="-9" cy="69" r="2"/><circle cx="9" cy="69" r="2"/>
+  <path d="M${dir * 18} 128Q${dir * 40} 142 ${dir * 52} 108" fill="none" stroke="${colour}" stroke-width="13" stroke-linecap="round"/>
+  <path d="M${dir * 47} 76h${dir * 14}q0 22 ${-dir * 7} 24q${-dir * 7}-2 ${-dir * 7}-24M${dir * 54} 100v12" fill="#ffd78a" stroke="#fff3e8" stroke-width="1.5"/></g></g>`;
+}
+if (CONFIG.hostsGif) {
+  const img = new Image(); img.src = CONFIG.hostsGif; img.alt = CONFIG.hosts + " celebrating"; img.style.width = "100%"; $("#hosts").append(img);
+} else {
+  $("#hosts").innerHTML = `<svg viewBox="0 0 260 190" role="img" aria-label="The hosts raising a toast">${person(75, "#B92352", 1, "one")}${person(185, "#e2ad55", -1, "two")}<path d="M130 58v-16M118 64l-10-11M142 64l10-11" stroke="#ffd78a" stroke-width="3" stroke-linecap="round"/></svg>`;
+}
+
+/* ---------- audio ---------- */
+let ac, master, musicBus, musicTimer, mp3, soundOn = true, chord = 0;
+function initAudio() {
+  if (navigator.audioSession) navigator.audioSession.type = "playback";
+  const AC = window.AudioContext || window.webkitAudioContext;
+  if (!AC) return;
+  if (!ac) {
+    ac = new AC();
+    master = ac.createGain(); master.gain.value = soundOn ? 1 : 0; master.connect(ac.destination);
+  }
+  ac.resume();
+}
+function tone(freq, at, dur, vol, type = "sine", out = master) {
+  if (!ac) return;
+  const t = ac.currentTime + at, o = ac.createOscillator(), g = ac.createGain();
+  o.type = type; o.frequency.value = freq;
+  g.gain.setValueAtTime(.0001, t);
+  g.gain.exponentialRampToValueAtTime(vol, t + .015);
+  g.gain.exponentialRampToValueAtTime(.0001, t + dur);
+  o.connect(g).connect(out); o.start(t); o.stop(t + dur + .05);
+}
+function noise(at, dur, vol, freq) {
+  if (!ac) return;
+  const buf = ac.createBuffer(1, Math.ceil(ac.sampleRate * dur), ac.sampleRate), d = buf.getChannelData(0);
+  for (let i = 0; i < d.length; i++) d[i] = (Math.random() * 2 - 1) * (1 - i / d.length) ** 2;
+  const s = ac.createBufferSource(), f = ac.createBiquadFilter(), g = ac.createGain();
+  s.buffer = buf; f.type = "bandpass"; f.frequency.value = freq; g.gain.value = vol;
+  s.connect(f).connect(g).connect(master); s.start(ac.currentTime + at);
+}
+const sfx = {
+  seal() { noise(0, .12, .9, 1800); noise(.07, .18, .6, 3200); tone(110, 0, .25, .35); noise(.6, 1, .25, 900); },
+  chime() { [1047, 1319, 1568, 2093].forEach((f, i) => tone(f, i * .12, 1.4, .07)); },
+  clink() { [2093, 2794, 3520, 4698].forEach((f, i) => tone(f, i * .006, 1.6 - i * .25, .13 - i * .025)); noise(0, .04, .3, 6000); },
+  tap() { tone(880, 0, .12, .06, "triangle"); }
+};
+/* built-in score: a warm four-chord loop with bells */
+const CHORDS = [[262,330,392,494],[220,262,330,392],[175,220,262,330],[196,247,294,392]];
+function playBar() {
+  if (ac.state !== "running" || !soundOn) return;
+  const c = CHORDS[chord++ % 4];
+  c.forEach(f => tone(f, .05, 3.3, .022, "triangle", musicBus));
+  tone(c[0] / 2, .05, 1.5, .07, "sine", musicBus);
+  tone(c[0] / 2, 1.65, 1.4, .05, "sine", musicBus);
+  [0,1,2,3,2,1,2,3].forEach((n, i) => tone(c[n] * (i > 3 ? 4 : 2), i * .4 + .05, .9, .035, "sine", musicBus));
+}
+function synthMusic() {
+  if (!ac || musicTimer) return;
+  musicBus = ac.createGain(); musicBus.connect(master);
+  chord = 0; playBar(); musicTimer = setInterval(playBar, 3200);
+}
+function prepareMusic() {           // must run inside the tap so iOS allows playback
+  if (!CONFIG.musicUrl) return;
+  mp3 = mp3 || new Audio(CONFIG.musicUrl);
+  mp3.loop = true; mp3.muted = true; mp3.play().catch(() => {});
+}
+function startMusic() {
+  if (mp3 && !mp3.error) {
+    mp3.currentTime = 0; mp3.volume = .5; mp3.muted = !soundOn;
+    mp3.play().catch(synthMusic);
+  } else synthMusic();
+}
+function stopMusic() {
+  clearInterval(musicTimer); musicTimer = null;
+  if (musicBus) musicBus.disconnect();
+  if (mp3) mp3.pause();
+}
+$("#sound").onclick = () => {
+  soundOn = !soundOn; initAudio();
+  if (master) master.gain.value = soundOn ? 1 : 0;
+  if (mp3) mp3.muted = !soundOn;
+  $("#sound").setAttribute("aria-pressed", soundOn);
+  sfx.tap();
+};
+document.addEventListener("visibilitychange", () => {
+  if (document.hidden) { if (ac) ac.suspend(); if (mp3) mp3.pause(); }
+  else { if (ac) ac.resume(); if (mp3 && !$("main").inert) mp3.play().catch(() => {}); }
+});
+
+/* ---------- fireworks and sparkles ---------- */
+const cv = $("#fx"), cx = cv.getContext("2d");
+let W, H, parts = [], showUntil = 0, nextShell = 0, last = 0;
+const COLORS = ["#FFD78A", "#E04B77", "#B92352", "#FFF3E8"];
+function size() {
+  const d = Math.min(devicePixelRatio || 1, 2);
+  W = innerWidth; H = innerHeight; cv.width = W * d; cv.height = H * d; cx.setTransform(d, 0, 0, d, 0, 0);
+}
+addEventListener("resize", size); size();
+const stars = Array.from({length: calm ? 15 : 36}, () => ({x: Math.random(), y: Math.random(), p: Math.random() * 7, r: .6 + Math.random() * 1.3}));
+function burst(x, y, n, speed, color, edge) {
+  for (let i = 0; i < n; i++) {
+    const a = Math.random() * 6.283, v = speed * (.35 + Math.random() * .65);
+    parts.push({x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v, life: 1, color, edge});
+  }
+}
+function frame(now) {
+  const dt = Math.min((now - last) / 1000, .05); last = now;
+  cx.clearRect(0, 0, W, H);
+  cx.fillStyle = "#FFD78A";
+  stars.forEach(s => {
+    cx.globalAlpha = calm ? .35 : .15 + .45 * Math.abs(Math.sin(now / 1100 + s.p));
+    const y = ((s.y * H - (calm ? 0 : now / 90)) % H + H) % H;
+    cx.beginPath(); cx.arc(s.x * W, y, s.r, 0, 6.283); cx.fill();
+  });
+  if (now < showUntil && now > nextShell) {
+    nextShell = now + 420;
+    const x = Math.random() < .5 ? W * (.04 + Math.random() * .12) : W * (.84 + Math.random() * .12);
+    burst(x, H * (.08 + Math.random() * .7), 46, Math.min(W * .3, 170), COLORS[Math.random() * 4 | 0], true);
+  }
+  parts = parts.filter(p => (p.life -= dt * .75) > 0);
+  parts.forEach(p => {
+    p.vx *= .97; p.vy = p.vy * .97 + 45 * dt; p.x += p.vx * dt; p.y += p.vy * dt;
+    const overText = p.edge && p.x > W * .2 && p.x < W * .8;   // keep the centre clear
+    cx.globalAlpha = p.life * (overText ? .08 : 1);
+    cx.strokeStyle = p.color; cx.lineWidth = 2; cx.lineCap = "round";
+    cx.beginPath(); cx.moveTo(p.x, p.y); cx.lineTo(p.x - p.vx * .05, p.y - p.vy * .05); cx.stroke();
+  });
+  cx.globalAlpha = 1;
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+
+/* ---------- opening sequence ---------- */
+let timers = [];
+const later = (fn, ms) => timers.push(setTimeout(fn, calm ? ms / 8 : ms));
+function toast() {
+  const t = $("#toast");
+  t.classList.remove("clink");
+  later(() => t.classList.add("clink"), 250);
+  later(() => {
+    sfx.clink();
+    const m = t.getScreenCTM();
+    if (m && !calm) { const p = new DOMPoint(130, 25).matrixTransform(m); burst(p.x, p.y, 34, 120, "#ffc2ad"); }
+  }, 1350);
+}
+function open() {
+  if ($("#env").classList.contains("open")) return;
+  initAudio(); prepareMusic(); sfx.seal();
+  if (navigator.vibrate) navigator.vibrate(25);
+  $("#env").classList.add("open");
+  later(sfx.chime, 1400);
+  later(() => {
+    $("#env").classList.add("gone");
+    document.body.classList.remove("sealed");
+    $("main").inert = false;
+    $("#sound").classList.add("show");
+    startMusic();
+    if (!calm) showUntil = performance.now() + 5000;
+  }, 2800);
+  later(toast, 3300);
+}
+function replay() {
+  timers.forEach(clearTimeout); timers = []; stopMusic(); parts = []; showUntil = 0;
+  scrollTo({top: 0, behavior: "instant"});
+  $("#toast").classList.remove("clink");
+  $("#env").classList.remove("open", "gone");
+  document.body.classList.add("sealed");
+  $("main").inert = true;
+  $("#seal").focus({preventScroll: true});
+}
+$("#seal").onclick = open;
+$("#replay").onclick = replay;
+$("#toast").onclick = toast;
+$("#env").addEventListener("pointermove", e => {
+  $("#env").style.setProperty("--lx", e.clientX + "px");
+  $("#env").style.setProperty("--ly", e.clientY + "px");
+});
+document.addEventListener("click", e => { if (e.target.closest(".btn")) sfx.tap(); });
+
+/* ---------- maps and calendar ---------- */
+const place = CONFIG.address.join(", ");
+const stamp = s => new Date(s).toISOString().replace(/[-:]|\.\d{3}/g, "");
+const title = "New Year’s Eve with " + CONFIG.hosts;
+$("#maps").href = "https://www.google.com/maps/dir/?api=1&destination=" + encodeURIComponent(place);
+$("#gcal").href = "https://calendar.google.com/calendar/render?" + new URLSearchParams({
+  action: "TEMPLATE", text: title, location: place, details: CONFIG.tagline, dates: stamp(CONFIG.start) + "/" + stamp(CONFIG.end)
+});
+function download(blob, name) {
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob); a.download = name; document.body.append(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 5000);
+}
+$("#ics").onclick = () => {
+  const esc = s => s.replace(/[\\;,]/g, "\\$&");
+  download(new Blob([["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//The First Toast//EN", "BEGIN:VEVENT",
+    "UID:first-toast-2027@invite", "DTSTAMP:" + stamp(Date.now()), "DTSTART:" + stamp(CONFIG.start), "DTEND:" + stamp(CONFIG.end),
+    "SUMMARY:" + esc(title), "LOCATION:" + esc(place), "DESCRIPTION:" + esc(CONFIG.tagline),
+    "END:VEVENT", "END:VCALENDAR", ""].join("\r\n")], {type: "text/calendar"}), "first-toast-2027.ics");
+};
+
+/* ---------- countdown ---------- */
+["Days", "Hours", "Minutes", "Seconds"].forEach(label => {
+  const d = el("div", ""); d.append(el("b", "00"), el("span", label)); $("#count").append(d);
+});
+function countdown() {
+  const now = Date.now(), left = Math.max(0, new Date(CONFIG.start) - now), s = Math.floor(left / 1000);
+  [s / 86400, s / 3600 % 24, s / 60 % 60, s % 60].forEach((v, i) => {
+    const b = $("#count").children[i].firstChild, text = String(Math.floor(v)).padStart(2, "0");
+    if (b.textContent !== text) { b.textContent = text; b.classList.remove("tick"); void b.offsetWidth; b.classList.add("tick"); }
+  });
+  if (!left) $("#countTitle").textContent = now < new Date(CONFIG.end) ? "The celebration has begun!" : "Thank you for celebrating with us";
+}
+countdown(); setInterval(countdown, 1000);
+
+/* ---------- keepsake image ---------- */
+let keepBlob;
+async function makeKeepsake() {
+  if (document.fonts) await Promise.all(["700 80px", "500 40px", "italic 500 60px"].map(f => document.fonts.load(f + ' "Cormorant Garamond"'))).catch(() => {});
+  const c = document.createElement("canvas"); c.width = 1080; c.height = 1920;
+  const g = c.getContext("2d");
+  const bg = g.createRadialGradient(540, 600, 50, 540, 900, 1250);
+  bg.addColorStop(0, "#9b1749"); bg.addColorStop(.55, "#780C39"); bg.addColorStop(1, "#350620");
+  g.fillStyle = bg; g.fillRect(0, 0, 1080, 1920);
+  const gold = g.createLinearGradient(100, 0, 980, 0);
+  [[0, "#c8933f"], [.35, "#fff1c4"], [.65, "#FFD78A"], [1, "#c8933f"]].forEach(s => gold.addColorStop(...s));
+  g.strokeStyle = gold; g.lineWidth = 4; g.strokeRect(45, 45, 990, 1830); g.lineWidth = 1.5; g.strokeRect(65, 65, 950, 1790);
+  for (let i = 0; i < 130; i++) {
+    g.globalAlpha = .2 + Math.random() * .6; g.fillStyle = "#FFD78A"; g.beginPath();
+    g.arc(Math.random() < .5 ? 80 + Math.random() * 120 : 880 + Math.random() * 120, 80 + Math.random() * 1760, 1 + Math.random() * 3, 0, 7); g.fill();
+  }
+  g.globalAlpha = 1; g.textAlign = "center";
+  const line = (text, y, size, style = "500", color = "#FFF3E8") => {
+    do g.font = `${style} ${size}px "Cormorant Garamond", Didot, Georgia, serif`;
+    while (g.measureText(text).width > 860 && --size > 20);
+    g.fillStyle = color; g.fillText(text, 540, y);
+  };
+  line("THE FIRST TOAST", 210, 48, "700", gold);
+  line(CONFIG.year, 500, 320, "700", gold);
+  line("Specially for", 610, 40);
+  line(guest, 700, 80, "italic 500", gold);
+  line(CONFIG.tagline, 830, 50);
+  line(CONFIG.hosts, 960, 82, "italic 500", gold);
+  g.beginPath(); g.moveTo(340, 1030); g.lineTo(740, 1030); g.stroke();
+  line(CONFIG.dateText, 1140, 56, "700");
+  line(CONFIG.timeText, 1220, 48);
+  CONFIG.address.forEach((a, i) => line(a, 1370 + i * 64, 48));
+  line("With love and a glass raised to you", 1720, 44, "italic 500", gold);
+  keepBlob = await new Promise(r => c.toBlob(r, "image/png"));
+  URL.revokeObjectURL($("#keepImg").src);
+  $("#keepImg").src = URL.createObjectURL(keepBlob);
+  $("#modal").classList.add("show"); $("#save").focus();
+}
+$("#keep").onclick = makeKeepsake;
+$("#save").onclick = async () => {
+  const name = "first-toast-2027.png", file = new File([keepBlob], name, {type: "image/png"});
+  if (navigator.canShare && navigator.canShare({files: [file]})) {
+    try { await navigator.share({files: [file]}); return; } catch (e) { if (e.name === "AbortError") return; }
+  }
+  download(keepBlob, name);
+};
+const closeModal = () => { $("#modal").classList.remove("show"); $("#keep").focus(); };
+$("#close").onclick = closeModal;
+addEventListener("keydown", e => { if (e.key === "Escape" && $("#modal").classList.contains("show")) closeModal(); });
+
+/* scroll reveals */
+const io = new IntersectionObserver(es => es.forEach(e => e.isIntersecting && e.target.classList.add("in")), {threshold: .12});
+document.querySelectorAll(".reveal").forEach(s => io.observe(s));
+</script>
+</body>
+</html>
